@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فئ التنسيق </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+      margin: 0;
+      background: #ececec;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(to left, #089865,  #16a34b, #089865 );
+      color: rgb(255, 255, 255);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      position: relative;
+      top: 0;
+      z-index: 1000;
+      transition: opacity 0.5s ease;
+    }
+    header.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cart-icon {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      width: 40px;
+      height: 40px;
+      background-color: #3a9d74;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1500;
+    }
+
+    .cart-icon::before {
+      content: '\1F6D2'; /* Unicode لعربة التسوق */
+      font-size: 24px;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 80px;
+      left: 10px;
+      width: 300px;
+      max-height: 80vh;
+      overflow-y: auto;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      display: none;
+      z-index: 1600;
+    }
+
+    .cart-panel h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .cart-panel ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 15px 0;
+    }
+
+    .cart-panel li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      background: #f8f8f8;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .cart-panel button {
+      background-color: #128C7E;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding: 20px;
+      max-width: 2400px;
+      margin: auto;
+    }
+    .product {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.product:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  background-color: #f4f4f4; /* خلفية أغمق شوي للصورة */
+  transition: box-shadow 0.3s ease;
+}
+
+.product:hover img {
+  box-shadow: inset 0 -40px 60px rgba(0,0,0,0.1); /* ظل خفيف فوق الصورة */
+}
+
+.product h2,
+.product p,
+.product button {
+  background-color: #fff; /* خلفية بيضاء للكلام */
+  padding: 15px;
+  margin: 0;
+}
+
+.product h2 {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.product p {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.product button {
+  margin: 10px auto;
+}
+
+    button {
+      background: linear-gradient(to left, #16a44d,  #13ae64, #10b77c );
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 8px;
+      margin-top: 10px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #1da851;
+    }
+    #cart {
+      text-align: center;
+      padding: 40px 20px 10px;
+    }
+
+    #cartItems {
+      list-style: none;
+      padding: 0;
+      margin: 10px auto;
+      max-width: 500px;
+    }
+    #cartItems li {
+      text-align: right;
+      background: #fff;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #cartItems button {
+      background-color: #e74c3c;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .send-btn {
+      font-size: 1.2rem;
+      font-weight: bold;
+      background-color: #128C7E;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .send-btn:hover {
+      background-color: #0f6f63;
+    }
+
+    
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 20px;
+      background-color: #171d30;
+      color: #ffffff;
+    }
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal {
+      background: rgb(250, 247, 247);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgb(0, 0, 0);
+    }
+    .modal input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 15px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .modal button {
+      margin-top: 20px;
+      background-color: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="mainHeader" style="display: flex; align-items: right; justify-right: flex-end; position: relative; padding-right: 10px;">
+  <img src="فيء-التنسيق-.png" alt="Logo" style="height: 30px; margin-right: 15px; margin-left: 10px;">
+    <span style="font-size: 1.5rem; font-weight: bold;">فئ التنسيق</span>
+  
+</header>
+
+<br>
+<br>
+<br>
+
+  <div style="
+    background: linear-gradient(to left, #16a44d,  #13ae64, #10b77c );
+    color: rgb(255, 255, 255);
+    padding: 8px 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    text-align: center;
+    width: fit-content;
+">قطع الرشاشات المحورية</div>
+  <p style="
+    text-align: center;
+    font-size: 1.0rem;
+    margin: 20px auto;
+    color: #363636cc;
+">اكتشف مجموعتنا الواسعة من قطع الغيار عالية الجودة للرشاشات المحورية</p>
+  
+
+  <div class="cart-icon" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <h3>الطلبات المختارة:</h3>
+    <ul id="cartItems"></ul>
+ 
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <button onclick="sendOrder('tabuk')" style="flex: 1; background: #128C7E;">
+      إتمام الطلب - فرع تبوك
+    </button>
+    
+    <button onclick="sendOrder('tabarjal')" style="flex: 1; background: #075E54;">
+      إتمام الطلب - فرع طبرجل
+    </button>
+  </div>
+
+</div>
+  
+  <div class="container">
+
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="1.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> سنترماتور زيماتك وفالي</h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج </p>
+  
+  <button onclick="openQuantityModal('المنتج : سنترماتور زيماتك وفالي')"> +    إضافة إلى الطلب </button>
+</div>
+
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="2.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> توربوكس زيماتك </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 2</p>
+  
+  <button onclick="openQuantityModal('المنتج : توربوكس زيماتك ')">  +    إضافة إلى الطلب </button>
+</div>
+
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="3.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> توربوكس فالي </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 3</p>
+  
+  <button onclick="openQuantityModal('المنتج : توربوكس فالي ')">  +    إضافة إلى الطلب </button>
+</div>
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="4.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> كولكتر رينج فالي </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 4</p>
+  
+  <button onclick="openQuantityModal('المنتج : كولكتر رينج فالي ')">  +    إضافة إلى الطلب </button>
+</div>
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="5.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> كولكتر رينج زيماتك </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 5</p>
+  
+  <button onclick="openQuantityModal('المنتج : كولكتر رينج زيماتك ')">  +    إضافة إلى الطلب </button>
+</div>
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="6.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   طبلون رشاش محوري </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 6</p>
+  
+  <button onclick="openQuantityModal('المنتج : طبلون رشاش محوري ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="7.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">     قطع الحديد </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 7</p>
+  
+  <button onclick="openQuantityModal('المنتج : قطع الحديد ')">  +    إضافة إلى الطلب </button>
+</div>
+
+  <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="8.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   مسمار كفر مع الصاموله  </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 8</p>
+  
+  <button onclick="openQuantityModal('المنتج : مسمار كفر مع الصاموله ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="9.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> كفرات مع الجنوط </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 9</p>
+  
+  <button onclick="openQuantityModal('المنتج : كفرات مع الجنوط ')"> +    إضافة إلى الطلب </button>
+</div>
+
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="10.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  طقم كوبلر  </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 10</p>
+  
+  <button onclick="openQuantityModal('المنتج : طقم كوبلر ')"> +    إضافة إلى الطلب  </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="11.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  جيربوكس فالي   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 11</p>
+  
+  <button onclick="openQuantityModal('المنتج : جيربوكس فالي ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="12.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  جيريبوكس زيماتك   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 12</p>
+  
+  <button onclick="openQuantityModal('المنتج : جيريبوكس زيماتك ')"> +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="13.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  غطاء توربوكس فالي    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 13</p>
+  
+  <button onclick="openQuantityModal('المنتج : غطاء توربوكس فالي ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="14.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  غطاء توربوكس زيماتك    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 14</p>
+  
+  <button onclick="openQuantityModal('المنتج : غطاء توربوكس زيماتك ')"> +    إضافة إلى الطلب </button>
+</div>
+
+    <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="15.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  زراع كاملة زيماتك      </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 15</p>
+  
+  <button onclick="openQuantityModal('المنتج : زراع كاملة زيماتك ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="16.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  كامة زيماتك      </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 16</p>
+  
+  <button onclick="openQuantityModal('المنتج : كامة زيماتك ')">  +    إضافة إلى الطلب </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="17.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   ميكروسوتش زيماتك      </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 17</p>
+  
+  <button onclick="openQuantityModal('المنتج : ميكروسوتش زيماتك ')">  +    إضافة إلى الطلب </button>
+</div>
+
+  <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="18.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   ميكروسوتش فالي      </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 18</p>
+  
+  <button onclick="openQuantityModal('المنتج : ميكروسوتش فالي ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="19.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   كيبل الرشاش       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 19</p>
+  
+  <button onclick="openQuantityModal('المنتج :  كيبل الرشاش  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="20.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">    مفتاح يمين يسار       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 20</p>
+  
+  <button onclick="openQuantityModal('المنتج : مفتاح يمين يسار        ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+ <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="21.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      تايمر رشاش       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 21</p>
+  
+  <button onclick="openQuantityModal('المنتج : تايمر رشاش          ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="22.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      محول طبلون        </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 22</p>
+  
+  <button onclick="openQuantityModal('المنتج : محول طبلون           ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+
+   <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="23.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      كونتاكتور 4 خط        </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 23</p>
+  
+  <button onclick="openQuantityModal('المنتج : كونتاكتور 4 خط             ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="24.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      كونتاكتور 3 خط        </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 24</p>
+  
+  <button onclick="openQuantityModal('المنتج : كونتاكتور 3 خط             ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="25.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      جميع براغي الرشاش المحوري        </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 25</p>
+  
+  <button onclick="openQuantityModal('المنتج : جميع براغي الرشاش المحوري              ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="26.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">      ربله قاعدة 8 بوصه        </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 26</p>
+  
+  <button onclick="openQuantityModal('المنتج : ربله قاعدة 8 بوصه                 ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+ <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="27.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">        كوبلنج 8 خام         </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 27</p>
+  
+  <button onclick="openQuantityModal('المنتج :    كوبلنج 8 خام                  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+ <div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="28.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">         هوز مقاسات          </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 28</p>
+  
+  <button onclick="openQuantityModal('المنتج :      هوز مقاسات                  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="29.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">         جاسكت فالي ماقسات           </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 29</p>
+  
+  <button onclick="openQuantityModal('المنتج :      جاسكت فالي مقاسات ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="30.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">         جاسكت زيماتك            </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 30</p>
+  
+  <button onclick="openQuantityModal('المنتج :      جاسكت زيماتك  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="31.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   فنشوري سمادة اسباني     </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 31</p>
+  
+  <button onclick="openQuantityModal('المنتج :فنشوري سمادة اسباني')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="32.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   البخاخات       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 32</p>
+  
+  <button onclick="openQuantityModal('المنتج :البخاخات  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="33.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   سمادة       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 33</p>
+  
+  <button onclick="openQuantityModal('المنتج :سمادة  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="34.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   ساعة ضغط اسباني       </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 34</p>
+  
+  <button onclick="openQuantityModal('المنتج :ساعة ضغط اسباني  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="35.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   مولد كهرباء استامفورد         </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 35</p>
+  
+  <button onclick="openQuantityModal('المنتج :  مولد كهرباء استامفورد  ')">  +    إضافة إلى الطلب  </button>
+</div> 
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="36.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   كمبروسور ابو جمل           </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 36</p>
+  
+  <button onclick="openQuantityModal('المنتج :  كمبروسور ابو جمل  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+
+
+
+
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="37.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> سمادة حقن ITC إيطالية </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 37</p>
+  
+  <button onclick="openQuantityModal('المنتج :  سمادة حقن ITC إيطالية     ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="38.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">    قطافة زيتون إياطالي كهربائية </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 38</p>
+  
+  <button onclick="openQuantityModal('المنتج : قطافة زيتون إياطالي كهربائية ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="39.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   جهاز ري محوري نوع زيماتيك وفالي    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 39</p>
+  
+  <button onclick="openQuantityModal('المنتج : جهاز ري محوري نوع زيماتيك وفالي  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="40.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   قطع غيار الحراثات الجوندير - وكيل شركة الخريف التجارية    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 40 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  قطع غيار الحراثات الجوندير ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="41.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">    ريليه أمان </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 41 </p>
+  
+  <button onclick="openQuantityModal('المنتج : ريليه أمان  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="42.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  ليات GR خاصة بشبكات الزيتون    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 42 </p>
+  
+  <button onclick="openQuantityModal('المنتج :   ليات GR خاصة بشبكات الزيتون  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="43.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   فلاتر أوتوماتيك ونصف أتوماتيك وفاصل رمال   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 43 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  فلاتر أوتوماتيك ونصف أتوماتيك وفاصل رمال   ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="44.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   لوحات رؤوس الكهرباء جميع القدرات   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 44 </p>
+  
+  <button onclick="openQuantityModal('المنتج :   لوحات رؤوس الكهرباء جميع القدرات  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="45.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  قطع غيار مكائن الفولفو - وكيل شركة الخريف التجارية     </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 45 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  قطع غيار مكائن الفولفو ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="46.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">  جميع أنواع الفلاتر Fleetguard لمكائن كتربلر ومتسوبيشي    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 46 </p>
+  
+  <button onclick="openQuantityModal('المنتج :   جميع أنواع الفلاتر Fleetguard لمكائن كتربلر ومتسوبيشي  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="47.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   جميع أنواع الشحوم    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 47 </p>
+  
+  <button onclick="openQuantityModal('المنتج : جميع أنواع الشحوم  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="48.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   جميع أنواع البخاخات + عمل البرمجه + قياس المياه    </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 48 </p>
+  
+  <button onclick="openQuantityModal('المنتج :    جميع أنواع البخاخات + عمل البرمجه + قياس المياه  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="49.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   لاتشنج زيليه   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 49 </p>
+  
+  <button onclick="openQuantityModal('المنتج : لاتشنج زيليه   ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="50.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;"> رؤوس كهرباء جميع القدرات  </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 50 </p>
+  
+  <button onclick="openQuantityModal('المنتج :    رؤوس كهرباء جميع القدرات   ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="51.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   جميع أنواع الفلاتر لمكائن الفولفو   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 51 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  جميع أنواع الفلاتر لمكائن الفولفو   ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="52.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">     جميع أنواع الزيوت </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 52 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  جميع أنواع الزيوت ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="53.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   محابس فراشة جميع المقاسات   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 53 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  محابس فراشة جميع المقاسات  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="54.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   بخاخات بيوت محمية   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 54 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  بخاخات بيوت محمية  ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="55.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   رداد 8 بوصه الماني   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 55 </p>
+  
+  <button onclick="openQuantityModal('المنتج :  رداد 8 بوصه الماني   ')">  +    إضافة إلى الطلب  </button>
+</div>
+
+<div class="product" style="border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center;">
+  <img src="56.png" alt="صورة المنتج" style="width: 100%; height: auto; border-radius: 8px;">
+  
+  <h2 style="margin: 10px 0 5px;">   جهاز قياس المياه الإلكتروني   </h2>
+  
+  <p style="margin: 0 0 10px;">تفاصيل المنتج 56 </p>
+  
+  <button onclick="openQuantityModal('المنتج :   جهاز قياس المياه الإلكتروني   ')">  +    إضافة إلى الطلب  </button>
+</div>
+  </div>
+
+  
+
+  <footer>
+   <h2> فئ التنسيق  </h2> 
+    <p>
+    <h4> متخصصون في قطع غيار الرشاشات المحورية </h4>  
+    </p>
+
+    <br>
+   <div style="text-align: center; margin: 20px auto;">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 20px;">
+        <!-- فرع تبوك -->
+       <div style="text-align: center;">
+    <h4>فرع تبوك</h4>
+    <div style="margin-top: 10px;">
+        <div style="
+            background: linear-gradient(to left, #16a44d, #13ae64, #10b77c);
+            color: rgb(255, 255, 255);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: fit-content;
+            margin: 5px auto;
+        ">+966550958427</div>
+        
+        <div style="
+            background: linear-gradient(to left, #16a44d, #13ae64, #10b77c);
+            color: rgb(255, 255, 255);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: fit-content;
+            margin: 5px auto;
+        ">+966530041152</div>
+    </div>
+
+
+            <!-- السناب شات تحت الرقمين -->
+            <div style="margin-top: 10px;">
+    <a href="https://www.snapchat.com/add/faialtanseeqt?share_id=ks43ci8O6x4&locale=ar-AE
+" style="text-decoration: none;">
+        <span style="
+            background: linear-gradient(to left, #FFD700, #FFF44F, #FFD700);
+            color: rgb(2, 2, 2);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+        ">SnapChat </span>
+    </a>
+</div>
+        </div>
+        
+        <!-- الخط الفاصل - تم زيادة الارتفاع -->
+        <div style="border-right: 1px solid rgba(255, 255, 255, 0.5); height: 150px; margin-top: 5px;"></div>
+        
+        <!-- فرع طبرجل -->
+        <div style="text-align: center;">
+            <h4>فرع طبرجل</h4>
+            <div style="
+                background: linear-gradient(to left, #16a44d, #13ae64, #10b77c);
+                color: rgb(255, 255, 255);
+                padding: 8px 15px;
+                font-size: 0.9rem;
+                font-weight: bold;
+                border-radius: 30px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                margin: 10px auto;
+                width: fit-content;
+            ">+966559027549</div>
+        </div>
+    </div>
+</div>
+
+      <div style="display: flex; align-items: center; text-align: center;">
+  <hr style="flex: 1; border: none; height: 2px; background-color: rgba(255, 255, 255, 0.658);">
+  <hr style="flex: 1; border: none; height: 2px; background-color: rgba(255, 255, 255, 0.589);">
+</div>
+
+<div style="text-align: center; margin: 20px auto;">
+    <p style="
+        font-size: 0.7rem;
+        margin: 0;
+        color: #ffffff85;
+    ">جميع الحقوق محفوظة © 2025 فئ التنسيق</p>
+    
+    
+</div>
+
+
+  </footer>
+
+  <!-- Quantity Modal -->
+  <div id="quantityModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <h3 id="modalProductName">كمية المنتج</h3>
+      <input type="number" id="quantityInput" placeholder="أدخل الكمية" min="1">
+      <br>
+      <button onclick="confirmQuantity()">تأكيد</button>
+    </div>
+  </div>
+
+ 
+  <script>
+    const cart = {};
+    let selectedProduct = '';
+
+    function openQuantityModal(productName) {
+      if (cart[productName]) {
+        alert('هذا المنتج موجود مسبقاً. يمكنك تعديل الكمية أو حذفه.');
+        return;
+      }
+      selectedProduct = productName;
+      document.getElementById('modalProductName').innerText = 'كمية المنتج: ' + productName;
+      document.getElementById('quantityInput').value = '';
+      document.getElementById('quantityModal').style.display = 'flex';
+    }
+
+    function confirmQuantity() {
+      const quantity = parseInt(document.getElementById('quantityInput').value);
+      if (!quantity || quantity <= 0) {
+        alert('يرجى إدخال كمية صحيحة.');
+        return;
+      }
+      cart[selectedProduct] = quantity;
+      document.getElementById('quantityModal').style.display = 'none';
+      updateCart();
+    }
+
+    function removeFromCart(productName) {
+      delete cart[productName];
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cartItems');
+      cartList.innerHTML = '';
+      Object.entries(cart).forEach(([item, qty]) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item} - الكمية: ${qty} <button onclick="removeFromCart('${item}')">حذف</button>`;
+        cartList.appendChild(li);
+      });
+    }
+
+      function sendOrder(branch) {
+    const items = Object.entries(cart);
+    if (items.length === 0) return alert('لم تقم باختيار أي منتجات');
+    
+    let branchPhone = '';
+    let branchName = '';
+    
+    if (branch === 'tabuk') {
+      branchPhone = '966550958427';
+      branchName = 'تبوك';
+    } else if (branch === 'tabarjal') {
+      branchPhone = '966559027549';
+      branchName = 'طبرجل';
+    }
+    
+    const message = `مرحباً، أرغب في الطلب من فرع ${branchName}:\n\n${items.map(([name, qty], i) => `${i+1}. ${name} (الكمية: ${qty})`).join('\n')}`;
+    const url = `https://wa.me/${branchPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
+
+
+    function toggleCart() {
+      const panel = document.getElementById('cartPanel');
+      panel.style.display = panel.style.display === 'none' || panel.style.display === '' ? 'block' : 'none';
+    }
+
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('mainHeader');
+      if (window.scrollY > 150) {
+        header.classList.add('hide');
+      } else {
+        header.classList.remove('hide');
+      }
+    });
+  </script>
+</body>
+</html>
